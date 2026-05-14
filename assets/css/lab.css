@@ -1,0 +1,213 @@
+.lab-disclaimer,
+.lab-callout,
+.lab-demo {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background: linear-gradient(180deg, var(--surface-strong) 0%, var(--panel-surface) 100%);
+  box-shadow: var(--shadow);
+}
+
+.lab-disclaimer,
+.lab-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+}
+
+.lab-disclaimer {
+  border-color: rgba(14, 88, 108, 0.35);
+  background: linear-gradient(180deg, rgba(14, 88, 108, 0.08) 0%, rgba(255, 255, 255, 0.48) 100%);
+}
+
+html[data-theme="dark"] .lab-disclaimer {
+  background: linear-gradient(180deg, rgba(118, 184, 202, 0.12) 0%, rgba(17, 26, 34, 0.88) 100%);
+}
+
+.lab-disclaimer p,
+.lab-callout p {
+  margin: 0;
+}
+
+.lab-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.lab-section {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 2.25rem;
+}
+
+.lab-section > h2,
+.lab-section > h3,
+.lab-section > p {
+  margin: 0;
+}
+
+.lab-grid--cards {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.lab-card {
+  display: grid;
+  gap: 1rem;
+  min-height: 100%;
+  padding: 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(180deg, var(--card-surface) 0%, var(--card-surface) 100%) padding-box,
+    var(--interactive-border) border-box;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.lab-card--feature {
+  min-height: 100%;
+}
+
+.lab-card--media {
+  grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 7.5rem);
+  align-items: center;
+}
+
+.lab-card__body {
+  min-width: 0;
+}
+
+.lab-card__media {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.lab-card__media img {
+  width: 100%;
+  max-width: 6.5rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--panel-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.lab-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.55rem;
+}
+
+.lab-card p:last-child {
+  margin-bottom: 0;
+}
+
+.lab-card a {
+  transition: color 180ms ease;
+}
+
+.lab-demo {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+}
+
+.lab-controls {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-bottom: 1rem;
+}
+
+.lab-controls label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.lab-controls span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.lab-controls input,
+.lab-controls select {
+  width: 100%;
+}
+
+.lab-status {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: var(--card-surface);
+  color: var(--muted);
+}
+
+.lab-status[data-tone="warn"] {
+  border: 1px solid rgba(180, 122, 0, 0.28);
+}
+
+.lab-status[data-tone="error"] {
+  border: 1px solid rgba(160, 50, 50, 0.35);
+}
+
+.lab-result-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.lab-result-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card-surface);
+}
+
+.lab-result-label {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lab-result-value {
+  margin: 0;
+  font: 500 1rem/1.5 "IBM Plex Mono", "SFMono-Regular", monospace;
+  word-break: break-word;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-card:hover,
+  .lab-card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow-strong);
+    background:
+      linear-gradient(180deg, var(--card-surface) 0%, var(--card-surface) 100%) padding-box,
+      var(--interactive-border-strong) border-box;
+  }
+}
+
+@media (max-width: 40rem) {
+  .lab-section {
+    margin-bottom: 2rem;
+  }
+
+  .lab-card--media {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-card__media {
+    justify-content: flex-start;
+  }
+
+  .lab-card__media img {
+    max-width: 5rem;
+  }
+
+  .lab-demo,
+  .lab-card,
+  .lab-disclaimer,
+  .lab-callout {
+    padding: 1rem;
+  }
+}

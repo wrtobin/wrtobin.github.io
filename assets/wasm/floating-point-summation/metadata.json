@@ -1,0 +1,12 @@
+{
+  "name": "Floating-Point Summation",
+  "slug": "floating-point-summation",
+  "runtime": "direct-wasm",
+  "language": "c++",
+  "source_public": true,
+  "description": "Toy browser-runnable numerical demo comparing summation strategies.",
+  "artifacts": {
+    "js": "experiment.js",
+    "wasm": "experiment.wasm"
+  }
+}

@@ -1,40 +1,58 @@
 ---
 title: Lab
 kicker: Browser-runnable experiments
-lede: Public toy experiments and browser-runnable numerical demos.
+lede: Public-safe toy experiments for numerical and scientific-computing concepts in the browser.
 permalink: /lab/
+extra_css:
+  - /assets/css/lab.css
 ---
 
-{% assign sorted_pages = site.pages | sort: "title" %}
-
-The Lab collects small numerical and systems-oriented experiments that run in the browser. These are toy demonstrations and inspection aids, not performance claims.
-
-## Current direction
-
-The emphasis is on compact, inspectable experiments: numerical toy problems, floating-point behavior, and static browser demos that are easy to run and easy to reason about.
-
-## Published experiments
-
-{% assign has_lab_pages = false %}
-{% for entry in sorted_pages %}
-	{% if entry.url != page.url and entry.url != '/lab/' and entry.url contains '/lab/' %}
-		{% assign has_lab_pages = true %}
-		{% break %}
-	{% endif %}
-{% endfor %}
-
-{% if has_lab_pages %}
-<div class="list-grid">
-	{% for entry in sorted_pages %}
-		{% if entry.url != page.url and entry.url != '/lab/' and entry.url contains '/lab/' %}
-			<article class="list-card">
-				<h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
-				{% if entry.kicker %}<p class="small-note">{{ entry.kicker }}</p>{% endif %}
-				<p>{{ entry.lede | default: entry.summary | default: "A browser-runnable experiment in scientific software and numerical computing." }}</p>
-			</article>
-		{% endif %}
-	{% endfor %}
+<div class="lab-disclaimer">
+	<p>These are public-safe toy experiments for demonstrating numerical and scientific-computing concepts in the browser. They are not derived from controlled work, production systems, or non-public datasets.</p>
 </div>
-{% else %}
-<p class="status-note">No Lab pages are currently published.</p>
-{% endif %}
+
+The Lab collects compact browser-runnable experiments in numerical and scientific computing. Each page stays lightweight, loads only the runtime it needs, and presents public-safe toy examples rather than build-system details.
+
+## Runtime tracks
+
+<div class="lab-section">
+<div class="lab-grid lab-grid--cards">
+	<article class="lab-card lab-card--feature">
+		<div class="lab-card__body">
+			<h2><a href="{{ '/lab/cxx-wasm/' | relative_url }}">Direct C/C++ to Wasm</a></h2>
+			<p>Small compiled kernels loaded directly in the browser for focused numerical experiments and interactive comparisons.</p>
+		</div>
+	</article>
+	<article class="lab-card lab-card--feature">
+		<div class="lab-card__body">
+			<h2><a href="{{ '/lab/python-pyodide/' | relative_url }}">Python in the browser</a></h2>
+			<p>Browser-side Python demos that start on demand and stay centered on inspectable toy problems.</p>
+		</div>
+	</article>
+</div>
+</div>
+
+## Current demos
+
+<div class="lab-section">
+<div class="lab-grid lab-grid--cards">
+	<article class="lab-card lab-card--media">
+		<div class="lab-card__body">
+			<h2><a href="{{ '/lab/experiments/floating-point-summation/' | relative_url }}">Floating-point summation</a></h2>
+			<p>Compare naive, pairwise, and compensated summation strategies on deliberately cancellation-heavy inputs.</p>
+		</div>
+		<aside class="lab-card__media">
+			<img src="{{ '/images/lab/floating-point-summation.svg' | relative_url }}" alt="Stacked floating-point bars for the summation demo">
+		</aside>
+	</article>
+	<article class="lab-card lab-card--media">
+		<div class="lab-card__body">
+			<h2><a href="{{ '/lab/python-pyodide/' | relative_url }}">Pyodide floating-point demo</a></h2>
+			<p>Run the same comparison in a browser-side Python runtime that loads only after you start it.</p>
+		</div>
+		<aside class="lab-card__media">
+			<img src="{{ '/images/lab/python-pyodide.svg' | relative_url }}" alt="Python and browser runtime icon for the Pyodide demo">
+		</aside>
+	</article>
+</div>
+</div>
