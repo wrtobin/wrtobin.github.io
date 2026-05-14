@@ -33,20 +33,21 @@
     <link rel="stylesheet" href="{{ stylesheet | relative_url }}">
       {% endfor %}
     {% endif %}
+    {% assign business_card = site.data.business_card %}
     {% if page.url == '/' %}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://www.wrtobin.com/",
-        "name": "William Reading Tobin",
-        "description": "Public-facing work in HPC, scientific software, numerical methods, and computational science.",
+        "name": "{{ business_card.name | default: site.title }}",
+        "description": "HPC, scientific software, numerical methods, and computational science.",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://www.wrtobin.com/#person",
-          "name": "William Reading Tobin",
+          "name": "{{ business_card.name | default: site.title }}",
           "url": "https://www.wrtobin.com/",
-          "jobTitle": "Staff Scientist",
+          "jobTitle": "{{ business_card.role | default: 'Staff Scientist' }}",
           "worksFor": {
             "@type": "Organization",
             "name": "Lawrence Livermore National Laboratory"
@@ -81,15 +82,26 @@
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-live="polite" aria-label="Switch to dark mode">Dark Mode</button>
+    </div>
     <div class="site-shell">
       <header class="site-header">
-        <div class="brand-block">
-          <p class="eyebrow">Computational science · HPC software · scientific computing</p>
-          <p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
-          <p class="site-tagline">Public-facing material on scientific software, numerical computing, mixed-language systems, and reproducible technical practice.</p>
-        </div>
-        <div class="header-controls">
-          <button class="theme-toggle" type="button" id="theme-toggle" aria-live="polite" aria-label="Switch to dark mode">Dark Mode</button>
+        <div class="business-card">
+          <div class="business-card__identity">
+            <p class="eyebrow">{{ business_card.eyebrow }}</p>
+            <p class="site-title"><a href="{{ '/' | relative_url }}">{{ business_card.name | default: site.title }}</a></p>
+            <p class="business-card__role">{{ business_card.role | default: 'Staff Scientist' }}</p>
+            <p class="site-tagline">{{ business_card.tagline | default: site.description }}</p>
+          </div>
+          <div class="business-card__contacts" aria-label="Public contact and profile links">
+            {% for contact in business_card.contacts %}
+            <a class="business-card__contact" href="{{ contact.href }}" title="{{ contact.title }}">
+              <span class="business-card__icon">{% include contact-icon.html kind=contact.kind %}</span>
+              <span class="business-card__label">{{ contact.label }}</span>
+            </a>
+            {% endfor %}
+          </div>
         </div>
         {% include site-nav.html %}
       </header>

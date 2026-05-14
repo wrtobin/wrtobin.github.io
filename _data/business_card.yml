@@ -1,0 +1,26 @@
+eyebrow: Computational science · HPC software · scientific computing
+name: William Reading Tobin
+role: Staff Scientist, LLNL
+tagline: HPC, scientific software, numerical computing, mixed-language systems, and reproducible technical practice.
+email: contact@wrtobin.com
+contacts:
+  - kind: email
+    label: Email
+    href: mailto:contact@wrtobin.com
+    title: contact@wrtobin.com
+  - kind: website
+    label: Website
+    href: https://www.wrtobin.com
+    title: wrtobin.com
+  - kind: github
+    label: GitHub
+    href: https://github.com/wrtobin
+    title: github.com/wrtobin
+  - kind: linkedin
+    label: LinkedIn
+    href: https://www.linkedin.com/in/william-reading-tobin-phd-51b5321b
+    title: LinkedIn profile
+  - kind: orcid
+    label: ORCID
+    href: https://orcid.org/0009-0001-3960-6064
+    title: ORCID profile

@@ -141,13 +141,79 @@ img {
 }
 
 .header-controls {
-  display: flex;
-  justify-content: flex-end;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 30;
 }
 
-.brand-block {
+.business-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(180deg, var(--card-surface) 0%, var(--card-surface) 100%) padding-box,
+    var(--interactive-border) border-box;
+}
+
+.business-card__identity {
   display: grid;
   gap: 0.45rem;
+}
+
+.business-card__role {
+  margin: 0;
+  color: var(--accent-strong);
+  font: 500 0.95rem/1.4 "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+.business-card__contacts {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.business-card__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--nav-surface);
+  color: var(--text);
+  font: 500 0.98rem/1.2 "IBM Plex Sans", "Segoe UI", sans-serif;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.business-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--accent-strong);
+  flex: 0 0 auto;
+}
+
+.business-card__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.business-card__label {
+  min-width: 0;
+}
+
+.business-card__contact:hover,
+.business-card__contact:focus-visible {
+  border-color: rgba(14, 88, 108, 0.28);
+  background: var(--nav-surface-active);
+  color: var(--accent-strong);
 }
 
 .site-title {
@@ -527,6 +593,8 @@ textarea {
 @media (hover: hover) and (pointer: fine) {
   .site-nav a:hover,
   .site-nav a:focus-visible,
+  .business-card__contact:hover,
+  .business-card__contact:focus-visible,
   .theme-toggle:hover,
   .theme-toggle:focus-visible,
   .button-link:hover,
@@ -566,6 +634,7 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .site-nav a,
+  .business-card__contact,
   .theme-toggle,
   .button-link,
   button,
@@ -615,8 +684,13 @@ textarea {
     gap: 0.45rem;
   }
 
+  .business-card {
+    padding: 1rem;
+  }
+
   .header-controls {
-    justify-content: flex-start;
+    top: 0.75rem;
+    right: 0.75rem;
   }
 
   .site-nav a {

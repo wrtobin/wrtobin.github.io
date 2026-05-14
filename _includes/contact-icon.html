@@ -1,0 +1,31 @@
+{% case include.kind %}
+{% when 'email' %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M3.75 7.5h16.5A1.5 1.5 0 0 1 21.75 9v6A1.5 1.5 0 0 1 20.25 16.5H3.75A1.5 1.5 0 0 1 2.25 15V9A1.5 1.5 0 0 1 3.75 7.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="m4.5 8.25 7.5 5.25 7.5-5.25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% when 'website' %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M3.75 12h16.5M12 3.75c2.45 2.25 3.75 5.22 3.75 8.25S14.45 18 12 20.25C9.55 18 8.25 15.03 8.25 12S9.55 6 12 3.75Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% when 'github' %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M8.2 15.6V9.2h2.1c1.55 0 2.45.86 2.45 2.2 0 1.4-.94 2.25-2.5 2.25H9.95M14.2 9.2v6.4M15.7 12.4h3.1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% when 'linkedin' %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect x="3.75" y="3.75" width="16.5" height="16.5" rx="3.25" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M8.2 10.2v5.6M8.2 7.95h.01M11.2 10.2v5.6M11.2 12.55c0-1.55.95-2.55 2.35-2.55 1.32 0 2.2.9 2.2 2.7v3.1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% when 'orcid' %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M9 10.15v5.7M9 7.95h.01M11.75 15.85v-5.7h1.95a2.85 2.85 0 1 1 0 5.7h-1.95Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% else %}
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.75"/>
+</svg>
+{% endcase %}
