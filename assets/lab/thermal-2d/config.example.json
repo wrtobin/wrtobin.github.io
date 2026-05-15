@@ -1,0 +1,17 @@
+{
+  "nx": 128,
+  "ny": 128,
+  "dt": 0.05,
+  "dx": 1.0,
+  "boundary_mode": 0,
+  "boundary_mode_label": "all-cold",
+  "alpha_uniform": 0.1,
+  "init_preset": 0,
+  "init_preset_label": "cold-hot-center",
+  "steps_per_frame": 4,
+  "colormap": "plasma",
+  "autoscale": true,
+  "t_min": 0.0,
+  "t_max": 1.0,
+  "view_mode": "temperature"
+}

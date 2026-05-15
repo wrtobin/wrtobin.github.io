@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "floating-point-summation",
+    "title": "Floating-Point Summation",
+    "summary": "Compare naive, pairwise, and compensated summation strategies on cancellation-heavy toy inputs.",
+    "category": "cxx-wasm",
+    "runtime": "direct-wasm",
+    "language": "c++",
+    "renderer": "html",
+    "public_safe": true,
+    "source_public": true,
+    "tags": [
+      "wasm",
+      "c++",
+      "floating-point"
+    ],
+    "order": 10,
+    "url": "/lab/experiments/floating-point-summation/",
+    "media": {
+      "url": "/assets/lab/floating-point-summation/card.svg",
+      "alt": "Stacked floating-point bars for the summation demo"
+    }
+  },
+  {
+    "slug": "thermal-2d",
+    "title": "2D Thermal Diffusion",
+    "summary": "Toy browser-runnable 2D heat equation experiment with editable materials, heat sources, and boundary conditions.",
+    "category": "cxx-wasm",
+    "runtime": "direct-wasm",
+    "language": "c++",
+    "renderer": "webgl2",
+    "public_safe": true,
+    "source_public": false,
+    "tags": [
+      "wasm",
+      "c++",
+      "numerical-methods",
+      "webgl"
+    ],
+    "order": 20,
+    "url": "/lab/experiments/thermal-2d/",
+    "media": {
+      "url": "/assets/lab/thermal-2d/card.svg",
+      "alt": "Heat-map grid for the 2D thermal diffusion experiment"
+    }
+  },
+  {
+    "slug": "pyodide-floating-point",
+    "title": "Pyodide Floating-Point Demo",
+    "summary": "Run the floating-point comparison in a browser-side Python runtime that loads only after you start it.",
+    "category": "python-pyodide",
+    "runtime": "pyodide",
+    "language": "python",
+    "renderer": "html",
+    "public_safe": true,
+    "source_public": true,
+    "tags": [
+      "python",
+      "pyodide",
+      "floating-point"
+    ],
+    "order": 30,
+    "url": "/lab/python-pyodide/",
+    "media": {
+      "url": "/assets/lab/pyodide-floating-point/card.svg",
+      "alt": "Python and browser runtime icon for the Pyodide demo"
+    }
+  }
+]

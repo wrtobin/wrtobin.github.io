@@ -3,8 +3,11 @@ set -euo pipefail
 
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-echo "[lab] building direct Wasm demos"
-"$ROOT_DIR/scripts/lab/build-cxx-wasm.sh"
+echo "[lab] building manifest-declared experiments"
+while IFS=$'\t' read -r slug _manifest_path; do
+  [[ -z "$slug" ]] && continue
+  "$ROOT_DIR/scripts/lab/build-experiment.sh" "$slug"
+done < <("$ROOT_DIR/scripts/lab/discover-experiments.sh")
 
 echo "[lab] preparing Python and Pyodide demos"
 "$ROOT_DIR/scripts/lab/build-python-pyodide.sh"

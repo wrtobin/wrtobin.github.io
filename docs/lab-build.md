@@ -1,270 +1,162 @@
-# Lab build architecture
+# Lab package architecture
 
-## Goals
+The Lab is a static Jekyll area for browser-runnable experiments. The website repository owns generic discovery, build orchestration, artifact collection, index rendering, and static serving. Each experiment package owns its page content, styles, JavaScript, WebAssembly outputs, examples, docs, and build details.
 
-- Keep the public website as a static Jekyll site.
-- Keep Lab build inputs separate from served Lab artifacts.
-- Allow one or more Lab source repositories under `lab-src/`, including private submodules.
-- Ensure normal site preview still works when optional private submodules are absent.
-- Publish only browser-ready assets such as HTML, CSS, JavaScript, WebAssembly, metadata, and optional Pyodide assets.
+## Package contract
 
-These are public-safe toy experiments for demonstrating numerical and scientific-computing concepts in the browser. They are not derived from controlled work, production systems, or non-public datasets.
-
-## Repository model
+Experiment packages are discovered from `manifest.json` files under `lab-src/`:
 
 ```text
-lab/
-  index.md
-  cxx-wasm.md
-  python-pyodide.md
-  experiments/
-    floating-point-summation.md
-
-assets/
-  css/
-    lab.css
-  js/
-    lab/
-      lab-common.js
-      cxx-wasm-loader.js
-      pyodide-loader.js
-  wasm/
-    floating-point-summation/
-      metadata.json
-      experiment.js
-      experiment.wasm
-  pyodide/
-    demos/
-      floating_point_lab.py
-    wheels/
-
-lab-src/
-  public-samples/
-  <optional-private-submodule>/
-
-scripts/
-  lab/
-    build-all.sh
-    build-cxx-wasm.sh
-    build-python-pyodide.sh
-    collect-artifacts.sh
-    clean-lab-artifacts.sh
-    check-lab-artifacts.sh
+lab-src/<slug>/manifest.json
+lab-src/<group>/labs/<slug>/manifest.json
+lab-src/public-samples/<runtime>/<slug>/manifest.json
 ```
 
-The page tree under `lab/` contains only Jekyll content and lightweight loaders. All served runtime artifacts live under `assets/`.
-
-## Runtime tracks
-
-### Direct compiled Wasm kernels
-
-Pipeline:
+A package should look like:
 
 ```text
-C or C++ source
-  -> emcc
-  -> experiment.js + experiment.wasm
-  -> assets/wasm/<experiment>/
-  -> static Jekyll page
+manifest.json
+pages/index.md
+assets/css/experiment.css
+assets/js/main.js
+dist/
+examples/
+docs/
+scripts/build.sh
+scripts/check.sh
+scripts/clean.sh
 ```
 
-Current sample:
+The manifest is the only contract the website scripts read. Per-experiment filenames, source paths, renderer details, and build flags belong in the package, not in top-level scripts.
 
-- `lab-src/public-samples/cxx-wasm/floating-point-summation/summation.cpp`
-- exported functions: `naive_sum`, `pairwise_sum`, `kahan_sum`
-- metadata path: `assets/wasm/floating-point-summation/metadata.json`
+## Manifest schema
 
-If `emcc` is not available, the main site still builds. The direct Wasm page falls back to a browser-side implementation and reports that the compiled artifact is missing.
+Required or commonly used fields:
 
-### Python in the browser with Pyodide
-
-Pipeline:
-
-```text
-Python source
-  -> copied into assets/pyodide/demos/
-  -> loaded by Pyodide after user interaction
-  -> static Jekyll page
+```json
+{
+  "schema_version": 1,
+  "slug": "example-slug",
+  "title": "Example Experiment",
+  "summary": "Short public description.",
+  "category": "cxx-wasm",
+  "runtime": "direct-wasm",
+  "language": "c++",
+  "renderer": "html",
+  "public_safe": true,
+  "source_public": false,
+  "page": {
+    "source": "pages/index.md",
+    "destination": "lab/experiments/example-slug/index.md"
+  },
+  "assets": [
+    {
+      "source": "assets/js/main.js",
+      "destination": "assets/lab/example-slug/main.js",
+      "type": "js"
+    },
+    {
+      "source": "dist/experiment.wasm",
+      "destination": "assets/lab/example-slug/experiment.wasm",
+      "type": "wasm",
+      "optional": true
+    }
+  ],
+  "artifacts": {
+    "js": "experiment.js",
+    "wasm": "experiment.wasm"
+  },
+  "build": {
+    "script": "scripts/build.sh",
+    "optional": true
+  },
+  "check": {
+    "script": "scripts/check.sh",
+    "optional": true
+  },
+  "clean": {
+    "script": "scripts/clean.sh",
+    "optional": true
+  },
+  "tags": ["wasm"],
+  "order": 10
+}
 ```
 
-Current sample:
+`source` paths are relative to the package directory. `destination` paths are relative to the website repository root. Optional assets may be absent without breaking collection; required assets fail collection if missing.
 
-- `lab-src/public-samples/python/floating_point_lab.py`
-- copied artifact: `assets/pyodide/demos/floating_point_lab.py`
-- runtime loaded only after clicking the start button on `/lab/python-pyodide/`
+## Lifecycle
 
-The baseline example is pure Python. No extra packages are required.
-
-### Optional advanced Python native extensions
-
-Optional path only:
-
-```text
-Cython or pybind11 source
-  -> Pyodide-compatible wheel build
-  -> assets/pyodide/wheels/
-  -> installed inside Pyodide with micropip
-```
-
-This repository only scaffolds the wheel location and collection path. A package-specific Pyodide native-extension build is not mandatory for the baseline Lab setup.
-
-## Local workflows
-
-### Initialize submodules
+Discover packages:
 
 ```bash
-git submodule add <repo-url> lab-src/<name>
-git submodule update --init --recursive
-git submodule update --remote --merge
+./scripts/lab/discover-experiments.sh
 ```
 
-Notes:
+Build one package:
 
-- Private submodules are only required if you need to rebuild their public artifacts.
-- GitHub Pages can serve the generated artifacts without cloning private submodules.
-- Do not expose private repository URLs or local filesystem paths in public metadata.
+```bash
+./scripts/lab/build-experiment.sh <slug>
+```
 
-### Build all available Lab artifacts
+Build every discovered package and collect outputs:
 
 ```bash
 ./scripts/lab/build-all.sh
 ```
 
-This script:
-
-- builds any supported direct Wasm source found under `lab-src/`
-- stages the pure-Python demo asset
-- collects staged artifacts into `assets/`
-- runs the artifact checker in non-strict mode
-
-### Build direct Wasm artifacts
+Collect one package, or all packages:
 
 ```bash
-./scripts/lab/build-cxx-wasm.sh
+./scripts/lab/collect-artifacts.sh <slug>
 ./scripts/lab/collect-artifacts.sh
 ```
 
-Expected toolchain:
-
-- active Emscripten environment
-- `emcc` available on `PATH`
-
-Default build flags:
-
-```text
--O3
--std=c++17
--s MODULARIZE=1
--s EXPORT_ES6=1
--s ENVIRONMENT=web
--s ALLOW_MEMORY_GROWTH=1
--s EXPORTED_FUNCTIONS=["_malloc","_free","_naive_sum","_kahan_sum","_pairwise_sum"]
-```
-
-The current sample writes its build output into `.lab-build/cxx-wasm/floating-point-summation/` before collection.
-
-### Prepare Python and Pyodide artifacts
-
-```bash
-./scripts/lab/build-python-pyodide.sh
-./scripts/lab/collect-artifacts.sh
-```
-
-What this does today:
-
-- copies the public-safe pure-Python demo into `.lab-build/python-pyodide/demos/`
-- copies any prebuilt Pyodide-compatible wheels from `lab-src/python-kernels/dist/` when present
-- does not require `pyodide-build` or `micropip` for the baseline demo
-
-Pyodide runtime notes:
-
-- the page uses a CDN-hosted Pyodide runtime by default
-- the first start has visible startup latency
-- subsequent loads are usually faster because the browser caches the runtime assets
-- vendor the runtime locally if you need offline behavior
-
-### Collect artifacts
-
-```bash
-./scripts/lab/collect-artifacts.sh
-```
-
-Safety rules:
-
-- copies only `experiment.js`, `experiment.wasm`, `metadata.json`, `.py`, and `.whl` artifacts
-- does not copy `.git/`, source trees, docs, secrets, or build logs
-- keeps public page content under `lab/` separate from runtime assets under `assets/`
-
-### Check artifacts
+Check collected public artifacts:
 
 ```bash
 ./scripts/lab/check-lab-artifacts.sh
 ./scripts/lab/check-lab-artifacts.sh --strict
 ```
 
-- non-strict mode reports missing optional Wasm artifacts without failing
-- strict mode fails if expected compiled artifacts are missing
-
-### Clean generated artifacts
+Clean collected Lab outputs under constrained generated paths:
 
 ```bash
+./scripts/lab/clean-lab-artifacts.sh <slug>
 ./scripts/lab/clean-lab-artifacts.sh
 ```
 
-This removes generated direct Wasm runtime artifacts, optional wheels, and the `.lab-build/` staging tree. It does not delete hand-written Jekyll pages.
+## Generated outputs
+
+Collection writes:
+
+```text
+lab/experiments/<slug>/index.md
+assets/lab/<slug>/manifest.json
+assets/lab/<slug>/<declared public assets>
+_data/lab_experiments.json
+```
+
+Collected pages receive a generated-file comment and should not be edited directly. Edit the package page under `lab-src/` and run collection again.
+
+For GitHub Pages deployment, commit the collected static outputs that should be served. GitHub Pages does not need access to private submodules if the generated files are already committed.
+
+## Privacy and safety rules
+
+- Do not copy private source directories into `assets/`.
+- Do not declare source maps, build logs, credentials, local paths, or repository URLs as public assets.
+- Keep package-specific numerical models, renderer internals, and build flags in the package README/docs.
+- Keep top-level scripts generic and manifest-driven.
+- Missing private submodules should not prevent Jekyll from building already-collected pages and assets.
 
 ## Local preview
 
-Use the normal Jekyll server:
-
 ```bash
+git submodule update --init --recursive
+./scripts/lab/discover-experiments.sh
+./scripts/lab/build-experiment.sh thermal-2d
+./scripts/lab/collect-artifacts.sh thermal-2d
 bundle exec jekyll serve --livereload
 ```
 
-Preview URLs:
-
-- `http://127.0.0.1:4000/lab/`
-- `http://127.0.0.1:4000/lab/cxx-wasm/`
-- `http://127.0.0.1:4000/lab/python-pyodide/`
-- `http://127.0.0.1:4000/lab/experiments/floating-point-summation/`
-
-Do not open Wasm pages with `file://`; fetch-based and module-based assets should be served over HTTP.
-
-## Deployment modes
-
-### Mode 1: commit built artifacts
-
-Preferred for this repository.
-
-- local machine with submodule access builds Lab artifacts
-- build scripts copy the public runtime assets into `assets/`
-- the website repository commits those public artifacts
-- GitHub Pages serves the committed static files without private-submodule access
-
-### Mode 2: CI builds artifacts
-
-Not implemented in this pass.
-
-- CI checks out private submodules using configured credentials
-- CI builds the public Lab artifacts and deploys Pages
-- this requires careful secrets management and explicit artifact-safety review
-
-## Artifact-safety rules
-
-- Do not copy private source into `assets/`.
-- Do not expose private repository URLs in public metadata unless explicitly configured.
-- Do not embed local filesystem paths in HTML, JavaScript, or metadata.
-- Do not include build logs or environment variables in public pages.
-- Avoid source maps for private compiled artifacts unless explicitly requested.
-
-## Expected committed outputs
-
-Mode 1 usually commits:
-
-- `lab/` pages
-- `assets/css/lab.css`
-- `assets/js/lab/*.js`
-- `assets/pyodide/demos/floating_point_lab.py`
-- `assets/wasm/<experiment>/metadata.json`
-- built `experiment.js` and `experiment.wasm` files when available and intended to be served
-- optional Pyodide-compatible `.whl` files when they are public-safe and intentionally deployed
+The slug above is only an example. Any package with a valid manifest can use the same workflow.

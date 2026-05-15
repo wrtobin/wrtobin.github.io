@@ -7,8 +7,9 @@ extra_css:
   - /assets/css/lab.css
 extra_js:
   - type: module
-    src: /assets/js/lab/cxx-wasm-loader.js
+    src: /assets/lab/floating-point-summation/main.js
 ---
+<!-- Generated from lab-src/public-samples/cxx-wasm/floating-point-summation; do not edit directly. -->
 
 <div class="lab-disclaimer">
   <p>These are public-safe toy experiments for demonstrating numerical and scientific-computing concepts in the browser. They are not derived from controlled work, production systems, or non-public datasets.</p>
@@ -20,9 +21,9 @@ This experiment compares three familiar summation strategies on deliberately awk
 - `pairwise_sum` reduces values in pairs.
 - `kahan_sum` tracks a compensation term for lost low-order bits.
 
-The direct Wasm path uses a compiled C++ kernel when artifacts are present under `assets/wasm/floating-point-summation/`. If those artifacts are absent, the page falls back to the same methods implemented in JavaScript so local site preview still works.
+The direct Wasm path uses a compiled C++ kernel when artifacts are present under `assets/lab/floating-point-summation/`. If those artifacts are absent, the page falls back to the same methods implemented in JavaScript so local site preview still works.
 
-<div class="lab-demo" data-cxx-wasm-demo data-metadata-url="{{ '/assets/wasm/floating-point-summation/metadata.json' | relative_url }}">
+<div class="lab-demo" data-cxx-wasm-demo data-metadata-url="{{ '/assets/lab/floating-point-summation/manifest.json' | relative_url }}">
   <div class="lab-controls">
     <label>
       <span>Sample count</span>

@@ -11,7 +11,7 @@ extra_css:
 	<p>These are public-safe toy experiments for demonstrating numerical and scientific-computing concepts in the browser. They are not derived from controlled work, production systems, or non-public datasets.</p>
 </div>
 
-The Lab collects compact browser-runnable experiments in numerical and scientific computing. Each page stays lightweight, loads only the runtime it needs, and presents public-safe toy examples rather than build-system details.
+The Lab collects compact browser-runnable experiments in numerical and scientific computing. Each page stays lightweight, loads only the runtime it needs, and presents public-safe toy examples.
 
 ## Runtime tracks
 
@@ -32,27 +32,28 @@ The Lab collects compact browser-runnable experiments in numerical and scientifi
 </div>
 </div>
 
-## Current demos
+## Current experiments
+
+{% assign experiments = site.data.lab_experiments | default: empty | sort: "order" %}
 
 <div class="lab-section">
+{% if experiments.size > 0 %}
 <div class="lab-grid lab-grid--cards">
-	<article class="lab-card lab-card--media">
+	{% for experiment in experiments limit:10 %}
+	<article class="lab-card {% if experiment.media.url %}lab-card--media{% else %}lab-card--feature{% endif %}">
 		<div class="lab-card__body">
-			<h2><a href="{{ '/lab/experiments/floating-point-summation/' | relative_url }}">Floating-point summation</a></h2>
-			<p>Compare naive, pairwise, and compensated summation strategies on deliberately cancellation-heavy inputs.</p>
+			<h2><a href="{{ experiment.url | relative_url }}">{{ experiment.title }}</a></h2>
+			<p>{{ experiment.summary }}</p>
 		</div>
+		{% if experiment.media.url %}
 		<aside class="lab-card__media">
-			<img src="{{ '/images/lab/floating-point-summation.svg' | relative_url }}" alt="Stacked floating-point bars for the summation demo">
+			<img src="{{ experiment.media.url | relative_url }}" alt="{{ experiment.media.alt | escape }}">
 		</aside>
+		{% endif %}
 	</article>
-	<article class="lab-card lab-card--media">
-		<div class="lab-card__body">
-			<h2><a href="{{ '/lab/python-pyodide/' | relative_url }}">Pyodide floating-point demo</a></h2>
-			<p>Run the same comparison in a browser-side Python runtime that loads only after you start it.</p>
-		</div>
-		<aside class="lab-card__media">
-			<img src="{{ '/images/lab/python-pyodide.svg' | relative_url }}" alt="Python and browser runtime icon for the Pyodide demo">
-		</aside>
-	</article>
+	{% endfor %}
 </div>
+{% else %}
+<p>No collected Lab experiments are listed yet. Run <code>./scripts/lab/collect-artifacts.sh</code> after initializing any desired Lab packages.</p>
+{% endif %}
 </div>

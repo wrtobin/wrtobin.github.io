@@ -3,54 +3,72 @@ set -euo pipefail
 
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 STRICT=0
+TARGET_SLUG=""
 
-if [[ "${1:-}" == "--strict" ]]; then
-  STRICT=1
-fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --strict)
+      STRICT=1
+      ;;
+    *)
+      TARGET_SLUG="$1"
+      ;;
+  esac
+  shift
+done
 
-status=0
+python3 - "$ROOT_DIR" "$STRICT" "$TARGET_SLUG" <<'PY'
+import glob
+import json
+import os
+import sys
 
-require_file() {
-  local file_path="$1"
-  local label="$2"
+root_dir = sys.argv[1]
+strict = sys.argv[2] == "1"
+target_slug = sys.argv[3]
+status = 0
 
-  if [[ -f "$file_path" ]]; then
-    echo "[lab] ok: $label"
-  else
-    echo "[lab] missing: $label"
-    status=1
-  fi
-}
+def check_file(path, label, optional=False):
+    global status
+    if os.path.isfile(path):
+        print(f"[lab] ok: {label}")
+    elif optional:
+        print(f"[lab] optional artifact missing: {label}")
+        if strict:
+            status = 1
+    else:
+        print(f"[lab] missing: {label}")
+        status = 1
 
-optional_file() {
-  local file_path="$1"
-  local label="$2"
+for manifest_path in sorted(glob.glob(os.path.join(root_dir, "assets", "lab", "*", "manifest.json"))):
+    with open(manifest_path, encoding="utf-8") as handle:
+        manifest = json.load(handle)
 
-  if [[ -f "$file_path" ]]; then
-    echo "[lab] ok: $label"
-  else
-    echo "[lab] optional artifact missing: $label"
-    if [[ "$STRICT" -eq 1 ]]; then
-      status=1
-    fi
-  fi
-}
+    slug = manifest.get("slug") or os.path.basename(os.path.dirname(manifest_path))
+    if target_slug and slug != target_slug:
+        continue
 
-require_file "$ROOT_DIR/assets/pyodide/demos/floating_point_lab.py" "Python demo asset"
+    check_file(manifest_path, f"manifest for {slug}")
 
-while IFS= read -r metadata_path; do
-  experiment_dir="$(dirname "$metadata_path")"
-  slug="$(basename "$experiment_dir")"
-  require_file "$metadata_path" "metadata for $slug"
-  optional_file "$experiment_dir/experiment.js" "direct Wasm JS for $slug"
-  optional_file "$experiment_dir/experiment.wasm" "direct Wasm binary for $slug"
-done < <(find "$ROOT_DIR/assets/wasm" -type f -name 'metadata.json' | sort)
+    page = manifest.get("page") or {}
+    if page.get("destination"):
+        check_file(os.path.join(root_dir, page["destination"]), f"page for {slug}", page.get("optional", False))
 
-if [[ ! -d "$ROOT_DIR/assets/pyodide/wheels" ]]; then
-  echo "[lab] optional wheel directory missing: assets/pyodide/wheels/"
-  if [[ "$STRICT" -eq 1 ]]; then
-    status=1
-  fi
-fi
+    for asset in manifest.get("assets", []):
+        destination = asset.get("destination")
+        if not destination:
+            continue
+        check_file(
+            os.path.join(root_dir, destination),
+            f"{asset.get('type', 'asset')} for {slug}: {destination}",
+            asset.get("optional", False),
+        )
 
-exit "$status"
+check_file(
+    os.path.join(root_dir, "assets", "pyodide", "demos", "floating_point_lab.py"),
+    "Python demo asset",
+    optional=True,
+)
+
+sys.exit(status)
+PY

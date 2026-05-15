@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "slug": "pyodide-floating-point",
+  "title": "Pyodide Floating-Point Demo",
+  "summary": "Run the floating-point comparison in a browser-side Python runtime that loads only after you start it.",
+  "category": "python-pyodide",
+  "runtime": "pyodide",
+  "language": "python",
+  "renderer": "html",
+  "public_safe": true,
+  "source_public": true,
+  "url": "/lab/python-pyodide/",
+  "media": {
+    "source": "assets/media/card.svg",
+    "destination": "assets/lab/pyodide-floating-point/card.svg",
+    "alt": "Python and browser runtime icon for the Pyodide demo"
+  },
+  "assets": [
+    {
+      "source": "../floating_point_lab.py",
+      "destination": "assets/pyodide/demos/floating_point_lab.py",
+      "type": "python"
+    }
+  ],
+  "tags": ["python", "pyodide", "floating-point"],
+  "order": 30
+}

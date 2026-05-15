@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "slug": "thermal-2d",
+  "title": "2D Thermal Diffusion",
+  "summary": "Toy browser-runnable 2D heat equation experiment with editable materials, heat sources, and boundary conditions.",
+  "category": "cxx-wasm",
+  "runtime": "direct-wasm",
+  "language": "c++",
+  "renderer": "webgl2",
+  "public_safe": true,
+  "source_public": false,
+  "media": {
+    "source": "assets/media/card.svg",
+    "destination": "assets/lab/thermal-2d/card.svg",
+    "alt": "Heat-map grid for the 2D thermal diffusion experiment"
+  },
+  "page": {
+    "source": "pages/index.md",
+    "destination": "lab/experiments/thermal-2d/index.md"
+  },
+  "assets": [
+    {
+      "source": "assets/css/experiment.css",
+      "destination": "assets/lab/thermal-2d/experiment.css",
+      "type": "css"
+    },
+    {
+      "source": "assets/js/colormap.js",
+      "destination": "assets/lab/thermal-2d/colormap.js",
+      "type": "js"
+    },
+    {
+      "source": "assets/js/controls.js",
+      "destination": "assets/lab/thermal-2d/controls.js",
+      "type": "js"
+    },
+    {
+      "source": "assets/js/main.js",
+      "destination": "assets/lab/thermal-2d/main.js",
+      "type": "js"
+    },
+    {
+      "source": "assets/js/renderer-canvas2d.js",
+      "destination": "assets/lab/thermal-2d/renderer-canvas2d.js",
+      "type": "js"
+    },
+    {
+      "source": "assets/js/renderer-webgl2.js",
+      "destination": "assets/lab/thermal-2d/renderer-webgl2.js",
+      "type": "js"
+    },
+    {
+      "source": "assets/js/wasm-loader.js",
+      "destination": "assets/lab/thermal-2d/wasm-loader.js",
+      "type": "js"
+    },
+    {
+      "source": "dist/thermal2d.js",
+      "destination": "assets/lab/thermal-2d/thermal2d.js",
+      "type": "wasm-js",
+      "optional": true
+    },
+    {
+      "source": "dist/thermal2d.wasm",
+      "destination": "assets/lab/thermal-2d/thermal2d.wasm",
+      "type": "wasm",
+      "optional": true
+    },
+    {
+      "source": "examples/config.example.json",
+      "destination": "assets/lab/thermal-2d/config.example.json",
+      "type": "config",
+      "optional": true
+    }
+  ],
+  "artifacts": {
+    "js": "thermal2d.js",
+    "wasm": "thermal2d.wasm"
+  },
+  "build": {
+    "script": "scripts/build.sh",
+    "optional": true
+  },
+  "check": {
+    "script": "scripts/check.sh",
+    "optional": true
+  },
+  "clean": {
+    "script": "scripts/clean.sh",
+    "optional": true
+  },
+  "tags": ["wasm", "c++", "numerical-methods", "webgl"],
+  "order": 20
+}

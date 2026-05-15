@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "slug": "floating-point-summation",
+  "title": "Floating-Point Summation",
+  "summary": "Compare naive, pairwise, and compensated summation strategies on cancellation-heavy toy inputs.",
+  "category": "cxx-wasm",
+  "runtime": "direct-wasm",
+  "language": "c++",
+  "renderer": "html",
+  "public_safe": true,
+  "source_public": true,
+  "media": {
+    "source": "assets/media/card.svg",
+    "destination": "assets/lab/floating-point-summation/card.svg",
+    "alt": "Stacked floating-point bars for the summation demo"
+  },
+  "page": {
+    "source": "pages/index.md",
+    "destination": "lab/experiments/floating-point-summation/index.md"
+  },
+  "assets": [
+    {
+      "source": "assets/js/main.js",
+      "destination": "assets/lab/floating-point-summation/main.js",
+      "type": "js"
+    },
+    {
+      "source": "dist/experiment.js",
+      "destination": "assets/lab/floating-point-summation/experiment.js",
+      "type": "wasm-js",
+      "optional": true
+    },
+    {
+      "source": "dist/experiment.wasm",
+      "destination": "assets/lab/floating-point-summation/experiment.wasm",
+      "type": "wasm",
+      "optional": true
+    }
+  ],
+  "artifacts": {
+    "js": "experiment.js",
+    "wasm": "experiment.wasm"
+  },
+  "build": {
+    "script": "scripts/build.sh",
+    "optional": true
+  },
+  "tags": ["wasm", "c++", "floating-point"],
+  "order": 10
+}

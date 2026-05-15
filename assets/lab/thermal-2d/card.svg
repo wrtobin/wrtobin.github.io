@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">2D thermal diffusion icon</title>
+  <desc id="desc">A small heat-map grid fading from warm center cells to cooler edge cells.</desc>
+  <rect width="160" height="160" rx="26" fill="#f4f1ea"/>
+  <rect x="27" y="27" width="106" height="106" rx="14" fill="#16212b"/>
+  <g stroke="#f4f1ea" stroke-width="3" opacity="0.22">
+    <path d="M53 28v104M80 28v104M107 28v104M28 53h104M28 80h104M28 107h104"/>
+  </g>
+  <rect x="34" y="34" width="21" height="21" rx="5" fill="#244b7a"/>
+  <rect x="58" y="34" width="21" height="21" rx="5" fill="#2e71a7"/>
+  <rect x="82" y="34" width="21" height="21" rx="5" fill="#3a8fb6"/>
+  <rect x="106" y="34" width="21" height="21" rx="5" fill="#244b7a"/>
+  <rect x="34" y="58" width="21" height="21" rx="5" fill="#2e71a7"/>
+  <rect x="58" y="58" width="21" height="21" rx="5" fill="#d9a441"/>
+  <rect x="82" y="58" width="21" height="21" rx="5" fill="#e46738"/>
+  <rect x="106" y="58" width="21" height="21" rx="5" fill="#3a8fb6"/>
+  <rect x="34" y="82" width="21" height="21" rx="5" fill="#3a8fb6"/>
+  <rect x="58" y="82" width="21" height="21" rx="5" fill="#e46738"/>
+  <rect x="82" y="82" width="21" height="21" rx="5" fill="#f6d365"/>
+  <rect x="106" y="82" width="21" height="21" rx="5" fill="#2e71a7"/>
+  <rect x="34" y="106" width="21" height="21" rx="5" fill="#244b7a"/>
+  <rect x="58" y="106" width="21" height="21" rx="5" fill="#3a8fb6"/>
+  <rect x="82" y="106" width="21" height="21" rx="5" fill="#2e71a7"/>
+  <rect x="106" y="106" width="21" height="21" rx="5" fill="#244b7a"/>
+</svg>

@@ -1,0 +1,3 @@
+[submodule "lab-src/thermal-2d"]
+	path = lab-src/thermal-2d
+	url = git@github.com:wrtobin/thermal-2d.git

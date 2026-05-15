@@ -39,3 +39,5 @@ defaults:
 
 exclude:
   - cv/cv.tex
+  - lab-src/
+  - .lab-build/

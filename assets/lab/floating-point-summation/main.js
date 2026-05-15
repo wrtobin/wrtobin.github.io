@@ -1,4 +1,4 @@
-import { formatDuration, formatNumber, loadJsonIfExists, setStatus, updateResultFields } from "./lab-common.js";
+import { formatDuration, formatNumber, loadJsonIfExists, setStatus, updateResultFields } from "../../js/lab/lab-common.js";
 
 const moduleCache = new Map();
 
@@ -109,7 +109,7 @@ function getFloat64Heap(module) {
     return module.HEAPF64;
   }
 
-  throw new Error("compiled artifact is missing the HEAPF64 runtime export; rebuild with scripts/lab/build-cxx-wasm.sh");
+  throw new Error("compiled artifact is missing the HEAPF64 runtime export; rebuild with scripts/lab/build-experiment.sh floating-point-summation");
 }
 
 function runWasmMethod(module, method, values) {
